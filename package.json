@@ -1,0 +1,21 @@
+{
+  "name": "phoenix-queue",
+  "version": "2.0.0",
+  "description": "Self-healing job queue with real OS-level parallelism, adaptive retry policy learned from outcomes, and a 3-agent failure triage pipeline.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "bench": "node bench/bench.js",
+    "mock": "node mock/flaky-service.js",
+    "test": "node test/run-tests.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pdfkit": "^0.15.0",
+    "undici": "^6.21.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,47 @@
+# Two containers, so the dependency the queue calls is a genuinely separate
+# process on a separate network address — not something faked in-process.
+#
+# NOTE: inside a container, `process_scan` can only see the container's own processes
+# (you will see 2, not your machine's few hundred) and `disk_check` reads the container
+# filesystem. To read the real machine, run it directly with `npm start`.
+#
+#   docker compose up --build        start both
+#   docker compose stop flaky        kill the dependency and watch the queue cope
+#   docker compose start flaky       bring it back and watch the retries succeed
+#
+# Stopping `flaky` is the cleanest live failure demo there is: every request to it
+# then fails with a real ECONNREFUSED / ENOTFOUND, with nothing simulated.
+
+services:
+  queue:
+    build: .
+    container_name: phoenix-queue
+    ports:
+      - "3000:3000"      # dashboard
+      - "8080:8080"      # browser proxy
+    environment:
+      PORT: 3000
+      MOCK: "0"                       # do not start an in-process mock…
+      MOCK_URL: http://flaky:4010     # …use the separate container instead
+      # TARGET_URLS: https://example.com   # opt-in: only if the network allows it
+      # WORKERS: 4                    # uncomment to pin the pool size
+      CPU_ALERT_PCT: "85"
+      # GEMINI_API_KEY: ${GEMINI_API_KEY}   # optional LLM report agent
+    volumes:
+      - queue-data:/app/data          # keeps the learned policy across restarts
+    depends_on:
+      - flaky
+    restart: unless-stopped
+
+  flaky:
+    build: .
+    container_name: phoenix-flaky
+    command: ["node", "mock/flaky-service.js"]
+    environment:
+      MOCK_PORT: 4010
+    expose:
+      - "4010"
+    restart: unless-stopped
+
+volumes:
+  queue-data:
