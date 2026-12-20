@@ -1,0 +1,6 @@
+{
+  "title": "Longest Increasing Subsequence",
+  "difficulty": "hard",
+  "timeLimitMs": 2000,
+  "memoryLimitMb": 256
+}

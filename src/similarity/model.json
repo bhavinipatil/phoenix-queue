@@ -1,0 +1,54 @@
+{
+  "about": "Logistic regression over five code-similarity features. Produced by tools/eval-copy-detection.js; do not edit by hand.",
+  "trainedOn": "ConPlag version_1 (raw submissions), train split; threshold chosen on the validation split",
+  "features": [
+    "winnowJaccard",
+    "winnowContainment",
+    "rawJaccard",
+    "lcsRatio",
+    "lengthRatio"
+  ],
+  "weights": {
+    "winnowJaccard": 0.383975,
+    "winnowContainment": 1.398524,
+    "rawJaccard": 0.533947,
+    "lcsRatio": 0.377112,
+    "lengthRatio": -0.446162
+  },
+  "bias": -1.150182,
+  "scale": {
+    "winnowJaccard": {
+      "mean": 0.304126,
+      "std": 0.235526
+    },
+    "winnowContainment": {
+      "mean": 0.541051,
+      "std": 0.190366
+    },
+    "rawJaccard": {
+      "mean": 0.228894,
+      "std": 0.249613
+    },
+    "lcsRatio": {
+      "mean": 0.493032,
+      "std": 0.218399
+    },
+    "lengthRatio": {
+      "mean": 0.647365,
+      "std": 0.255601
+    }
+  },
+  "threshold": 0.44474,
+  "test": {
+    "pairs": 137,
+    "copies": 42,
+    "precision": 0.8286,
+    "recall": 0.6905,
+    "f1": 0.7532,
+    "f1Ci95": [
+      0.6333,
+      0.8506
+    ],
+    "auc": 0.8947
+  }
+}

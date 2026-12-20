@@ -1,0 +1,5 @@
+# Same line endings on every machine, so the test data stays byte-identical.
+* text=auto eol=lf
+*.png binary
+problems/**/*.in -text
+problems/**/*.out -text

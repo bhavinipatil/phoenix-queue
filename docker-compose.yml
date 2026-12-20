@@ -1,0 +1,32 @@
+# Run Phoenix in a container (C++, Java and Python are installed inside it).
+#
+#   docker compose up --build
+#
+# Then open http://localhost:3000 and paste your OPERATOR_TOKEN when the page asks
+# for it (needed only for the operator buttons).
+
+services:
+  judge:
+    build: .
+    container_name: phoenix-queue
+    ports:
+      # Published on 127.0.0.1 only: reachable from this computer, not from the Wi-Fi.
+      - "127.0.0.1:3000:3000"
+    environment:
+      PORT: 3000
+      # Inside a container the app must listen on all of the CONTAINER's interfaces,
+      # or Docker's port mapping cannot reach it. That counts as "exposed", so an
+      # operator token is required: put OPERATOR_TOKEN=... in a .env file next to
+      # this compose file.
+      HOST: 0.0.0.0
+      OPERATOR_TOKEN: ${OPERATOR_TOKEN:?set OPERATOR_TOKEN in .env first}
+      # WORKERS: 4                    # uncomment to pin the number of parallel judges
+    volumes:
+      - judge-data:/app/data          # keeps submissions and the job log across restarts
+    restart: unless-stopped
+    # On "docker compose stop" the judge gets SIGTERM and finishes the submissions it
+    # is judging (up to about a minute) before exiting.
+    stop_grace_period: 75s
+
+volumes:
+  judge-data:

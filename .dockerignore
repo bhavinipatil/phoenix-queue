@@ -1,0 +1,10 @@
+node_modules
+data
+.git
+.github
+.env
+*.log
+test
+bench
+tools
+eval

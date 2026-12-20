@@ -1,0 +1,23 @@
+{
+  "name": "phoenix-queue",
+  "version": "3.0.0",
+  "description": "A fault-tolerant platform that runs and grades C++, Java and Python code, built on its own job queue: atomic job claiming across worker threads, a write-ahead log, learned retries, per-language circuit breakers, backpressure, and copy detection.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node test/run-tests.js",
+    "load-test": "node bench/load-test.js",
+    "bench:claims": "node bench/claim-contention.js",
+    "bench:sweep": "node bench/claim-contention.js --sweep 1000",
+    "build:problems": "python tools/build-problems.py",
+    "eval:copy-detection": "node tools/eval-copy-detection.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "license": "MIT",
+  "private": true
+}

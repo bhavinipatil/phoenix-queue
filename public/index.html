@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix — code execution platform</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M8 1l7 13H1z%22 fill=%22%23e4572e%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">▲</span>
+    <div>
+      <div class="name">Phoenix</div>
+      <div class="tag">fault-tolerant code execution</div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="problems" role="tab">Problems</button>
+    <button class="tab" data-tab="submissions" role="tab">Submissions</button>
+    <button class="tab" data-tab="system" role="tab">System</button>
+  </nav>
+  <div class="pills" id="pills"></div>
+</header>
+
+<main>
+  <!-- ============================================================ problems -->
+  <section id="tab-problems" class="view active">
+    <aside class="problem-list" id="problemList"></aside>
+    <div class="problem-main">
+      <article class="statement" id="statement"><p class="muted">Pick a problem on the left.</p></article>
+      <div class="editor card" id="editor" hidden>
+        <div class="editor-bar">
+          <label>Name <input id="author" maxlength="40" placeholder="your name" autocomplete="nickname"></label>
+          <label>Language <select id="language"></select></label>
+          <button class="primary" id="submitBtn">Submit</button>
+        </div>
+        <textarea id="code" spellcheck="false" placeholder="Write or paste your solution here. Read from standard input, print to standard output."></textarea>
+        <div class="editor-foot">
+          <span id="submitMsg" class="muted"></span>
+          <span class="muted small" id="langNote"></span>
+        </div>
+        <h3>Your submissions to this problem</h3>
+        <table class="grid compact" id="mySubs"><tbody></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= submissions -->
+  <section id="tab-submissions" class="view">
+    <div class="card">
+      <div class="card-head">
+        <h2>All submissions</h2>
+        <span class="muted small">Updates live. Click a row for details.</span>
+      </div>
+      <table class="grid" id="allSubs">
+        <thead><tr><th>#</th><th>When</th><th>Who</th><th>Problem</th><th>Lang</th><th>Verdict</th><th>Tests</th><th>Time</th><th>Copy check</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================== system -->
+  <section id="tab-system" class="view">
+    <div class="sys-grid">
+      <div class="card span2">
+        <div class="card-head"><h2>Operator actions</h2><span class="muted small">Try to break it — then watch it heal.</span></div>
+        <div class="actions">
+          <div class="action">
+            <button id="rushBtn">Contest rush</button>
+            <input id="rushCount" type="number" min="1" max="1000" value="200" aria-label="number of submissions">
+            <select id="rushProblem" aria-label="problem for the rush"></select>
+            <p>That many simulated students submit to the chosen problem at the same moment (correct, wrong, too slow… — sample programs with known verdicts). Submit your own solution during the rush and watch it wait its turn. Too much, and new submissions get “retry in N s”.</p>
+          </div>
+          <div class="action">
+            <button id="crashBtn">Kill a worker</button>
+            <p>The next worker thread to pick up a submission dies mid-judging. Its submission is re-judged by another thread; nothing is lost or judged twice.</p>
+          </div>
+          <div class="action">
+            <button id="faultBtn">Break the C++ compiler</button>
+            <p>C++ judging fails as if the toolchain were broken. After 3 failures the circuit breaker pauses C++ only; Python and Java keep going. Fix it and a probe resumes C++ by itself.</p>
+          </div>
+          <div class="action">
+            <button id="resetBtn" class="ghost">Reset queue</button>
+            <p>Clears the queue state and counters. Stored submissions are kept.</p>
+          </div>
+        </div>
+        <div id="actionMsg" class="muted small"></div>
+      </div>
+
+      <div class="card">
+        <h2>Correctness audit</h2>
+        <div id="audit"></div>
+      </div>
+      <div class="card">
+        <h2>Queues</h2>
+        <div id="queues"></div>
+        <h3>Intake</h3>
+        <div id="intake"></div>
+      </div>
+      <div class="card">
+        <h2>Worker threads</h2>
+        <table class="grid compact" id="workers"><thead><tr><th>Worker</th><th>Alive</th><th>Holding</th><th>Claims won</th><th>Lost race</th><th>Done</th><th>Failed</th><th>Late (fenced)</th></tr></thead><tbody></tbody></table>
+        <div id="machine" class="muted small"></div>
+      </div>
+      <div class="card">
+        <h2>Circuit breakers</h2>
+        <div id="breakers"></div>
+        <h3>Job log</h3>
+        <div id="persistence"></div>
+      </div>
+      <div class="card">
+        <h2>Learned retry policy</h2>
+        <div id="policy"></div>
+      </div>
+      <div class="card">
+        <h2>Incidents</h2>
+        <div id="incidents"></div>
+      </div>
+      <div class="card span2">
+        <h2>Event log</h2>
+        <div id="events" class="events"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="detail">
+  <form method="dialog"><button class="close" aria-label="close">×</button></form>
+  <div id="detailBody"></div>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>
